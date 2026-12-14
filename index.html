@@ -1,0 +1,910 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhamad Aldi Agata — Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f33;
+      --bg-card-hover: #1d2842;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(99, 102, 241, 0.45);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+      --gradient-glow: radial-gradient(circle at top right, rgba(139, 92, 246, 0.18), rgba(59, 130, 246, 0.08) 45%, transparent 70%);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --container-max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      background-image: var(--gradient-glow);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-pill);
+      background: var(--gradient-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .text-gradient {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 680px;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--gradient-primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -6px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-secondary {
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-subtle);
+      transition: background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+    }
+
+    /* Quick Stats / Highlights */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .highlight-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .highlight-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .highlight-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Section General */
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #818cf8;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* About & Leadership Split */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .leadership-badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: #60a5fa;
+      font-weight: bold;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-accent);
+    }
+
+    .filter-btn.active {
+      background: var(--gradient-primary);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #60a5fa;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .project-role {
+      font-size: 0.82rem;
+      color: #a78bfa;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: linear-gradient(145deg, rgba(22, 31, 51, 0.95), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .contact-info h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .contact-info p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 240px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: #60a5fa;
+      transform: translateX(3px);
+    }
+
+    .contact-item span {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+      .contact-box {
+        padding: 1.5rem;
+      }
+      .contact-links {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        Aldi Agata
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#karya">Karya & Proyek</a>
+        <a href="#keahlian">Keahlian</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a href="https://wa.me/6281808219601" target="_blank" rel="noopener noreferrer" class="nav-cta">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <div class="hero-badge">
+          Tersedia untuk Freelance & Part-Time (Di Luar Jam Sekolah & Akhir Pekan)
+        </div>
+        <h1>
+          Muhamad <span class="text-gradient">Aldi Agata</span>
+        </h1>
+        <p class="hero-subtitle">
+          Siswa kelas XI jurusan Sistem Informatika, Jaringan, dan Aplikasi (SIJA) di SMKN 26 Jakarta sekaligus <strong>Mayoret Marching Band</strong> (pemimpin barisan &amp; tim). Memadukan disiplin kepemimpinan lapangan dengan kreativitas dalam <strong>penulisan naskah</strong>, <strong>desain visual &amp; UI/UX</strong>, serta <strong>pengembangan aplikasi web</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#karya" class="btn-primary">Lihat Karya & Proyek</a>
+          <a href="#kontak" class="btn-secondary">Kontak & Media Sosial</a>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <div class="highlight-label">Pendidikan</div>
+            <div class="highlight-value">XI SIJA — SMKN 26 Jakarta</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-label">Kepemimpinan</div>
+            <div class="highlight-value">Mayoret Marching Band SMKN 26</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-label">Fokus Karya</div>
+            <div class="highlight-value">Script Writing, Desain & Web</div>
+          </div>
+          <div class="highlight-box">
+            <div class="highlight-label">Domisili</div>
+            <div class="highlight-value">Jakarta Timur, Indonesia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tentang & Kepemimpinan -->
+    <section id="tentang">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Profil Singkat</span>
+          <h2 class="section-title">Tentang Saya & Pengalaman Organisasi</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Latar Belakang & Etos Kerja</h3>
+            <p>
+              Saya adalah pelajar di <strong>SMKN 26 Jakarta</strong> jurusan <strong>Sistem Informatika, Jaringan, dan Aplikasi (SIJA)</strong> yang mempelajari pengembangan perangkat lunak, sistem informasi, dan pengelolaan jaringan komputer.
+            </p>
+            <p>
+              Selain mendalami bidang teknologi, saya aktif mengasah kemampuan komunikasi visual dan penulisan kreatif—mulai dari menyusun naskah pementasan teater, merancang konsep konten kampanye, hingga membuat desain antarmuka dan grafis digital. Saya terbiasa bekerja secara terstruktur, komunikatif dalam tim, dan bertanggung jawab menyelesaikan tugas sesuai tenggat waktu.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="leadership-badge">Kepemimpinan &amp; Organisasi</span>
+            <h3>Mayoret Marching Band — SMKN 26 Jakarta</h3>
+            <p>
+              Dipercaya sebagai <strong>pemimpin barisan sekaligus pemimpin tim</strong> dalam kegiatan ekstrakurikuler Marching Band sekolah.
+            </p>
+            <ul class="bullet-list">
+              <li>Memimpin formasi barisan dan mengoordinasikan kekompakan seluruh anggota tim selama sesi latihan maupun penampilan resmi.</li>
+              <li>Melatih ketegasan pengambilan keputusan, manajemen tempo, serta komunikasi lapangan yang efektif.</li>
+              <li>Membentuk kedisiplinan waktu dan tanggung jawab tinggi dalam kerja sama kelompok.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Karya & Proyek -->
+    <section id="karya">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Rekam Jejak</span>
+          <h2 class="section-title">Karya &amp; Pengalaman</h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="filter-bar" role="tablist" aria-label="Filter Kategori Karya dan Pengalaman">
+          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="leadership">Organisasi &amp; Kepemimpinan</button>
+          <button type="button" class="filter-btn" data-filter="writing">Penulisan &amp; Konsep</button>
+          <button type="button" class="filter-btn" data-filter="design">UI/UX &amp; Desain</button>
+          <button type="button" class="filter-btn" data-filter="tech">Web, Game &amp; Jaringan</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Item 0: Marching Band -->
+          <article class="project-card" data-category="leadership">
+            <div>
+              <span class="project-category">Organisasi &amp; Kepemimpinan</span>
+              <h3 class="project-title">Mayoret Marching Band SMKN 26 Jakarta</h3>
+              <div class="project-role">Pemimpin Barisan &amp; Pemimpin Tim</div>
+              <p class="project-desc">
+                Memimpin barisan dan mengoordinasikan kekompakan anggota tim dalam latihan rutin maupun penampilan resmi, menjaga ketepatan tempo, disiplin formasi, dan komunikasi tim di lapangan.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Leadership</span>
+              <span class="tag">Koordinasi Tim</span>
+              <span class="tag">Kedisiplinan</span>
+            </div>
+          </article>
+
+          <!-- Item 1 -->
+          <article class="project-card" data-category="writing">
+            <div>
+              <span class="project-category">Penulisan Kreatif</span>
+              <h3 class="project-title">Naskah Drama Komedi Betawi: "Jagoan Pasar Kalah Sama Sapu Lidi"</h3>
+              <div class="project-role">Penulis Naskah Utama</div>
+              <p class="project-desc">
+                Menyusun naskah pementasan teater komedi tradisional (lenong Betawi) berdurasi penuh untuk empat karakter lengkap dengan alur cerita, dialog, dan dinamika adegan.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Script Writing</span>
+              <span class="tag">Storytelling</span>
+              <span class="tag">Teater</span>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="project-card" data-category="writing">
+            <div>
+              <span class="project-category">Konsep Konten</span>
+              <h3 class="project-title">Naskah & Konsep Video Kampanye Anti-Narkoba</h3>
+              <div class="project-role">Konseptor & Scriptwriter</div>
+              <p class="project-desc">
+                Merancang alur cerita kampanye edukatif berdurasi 1 menit yang terbagi menjadi beberapa segmen visual beserta narasi voiceover yang terstruktur.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Copywriting</span>
+              <span class="tag">Video Concept</span>
+              <span class="tag">Kampanye Sosial</span>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="project-card" data-category="design">
+            <div>
+              <span class="project-category">UI/UX Design</span>
+              <h3 class="project-title">VokaPath — Prototipe Aplikasi Magang Siswa Vokasi</h3>
+              <div class="project-role">UI/UX Designer (Tim 3 Orang)</div>
+              <p class="project-desc">
+                Merancang 30 frame antarmuka aplikasi seluler untuk kompetisi desain UI/UX, menghubungkan siswa SMK dengan proyek magang industri, logbook, dan portofolio.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Figma</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag">Design System</span>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="project-card" data-category="design">
+            <div>
+              <span class="project-category">Desain Grafis</span>
+              <h3 class="project-title">Redesign Logo Jurusan SIJA SMKN 26 Jakarta</h3>
+              <div class="project-role">Graphic Designer</div>
+              <p class="project-desc">
+                Merancang ulang identitas visual logo jurusan dengan pendekatan modern-futuristik menggunakan palet gradasi perak dan biru elektrik.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Logo Design</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Figma</span>
+            </div>
+          </article>
+
+          <!-- Item 5 -->
+          <article class="project-card" data-category="tech">
+            <div>
+              <span class="project-category">Web Development</span>
+              <h3 class="project-title">Aplikasi Web Interaktif Mobile-First</h3>
+              <div class="project-role">Front-End Developer</div>
+              <p class="project-desc">
+                Membangun situs web interaktif (A Little Safe Place & A Tiny Happy Place) yang memuat fitur pengatur pernapasan, gim mini, dan pesan kustom berbasis tautan.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">HTML & CSS</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">JavaScript / React</span>
+            </div>
+          </article>
+
+          <!-- Item 6 -->
+          <article class="project-card" data-category="tech">
+            <div>
+              <span class="project-category">Game & Jaringan</span>
+              <h3 class="project-title">Zombie Survival Arena 2D & Kompetisi NETCOMP 4.0</h3>
+              <div class="project-role">Developer & Peserta Kompetisi</div>
+              <p class="project-desc">
+                Mengembangkan gim 2D berbasis Python dan Pygame hingga menjadi aplikasi Windows (.exe), serta berpartisipasi dalam kompetisi jaringan & keamanan siber nasional UGM.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Pygame</span>
+              <span class="tag">MikroTik & Cisco</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="keahlian">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Kompetensi</span>
+          <h2 class="section-title">Keterampilan & Perangkat</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-group">
+            <h3>Kreatif &amp; Komunikasi</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Kepemimpinan (Mayoret)</span>
+              <span class="skill-pill">Script Writing</span>
+              <span class="skill-pill">Konsep Konten</span>
+              <span class="skill-pill">Customer Service</span>
+              <span class="skill-pill">Komunikasi Tim</span>
+              <span class="skill-pill">Manajemen Waktu</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>Desain & Produktivitas</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">Figma (UI/UX)</span>
+              <span class="skill-pill">Canva</span>
+              <span class="skill-pill">Wireframing</span>
+              <span class="skill-pill">Microsoft Word</span>
+              <span class="skill-pill">Microsoft Excel</span>
+              <span class="skill-pill">Microsoft PowerPoint</span>
+            </div>
+          </div>
+
+          <div class="card skill-group">
+            <h3>Teknis & Pemrograman</h3>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML5 & CSS3</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-pill">React</span>
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">Dasar Jaringan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-info">
+            <h2>Tertarik Bekerja Sama?</h2>
+            <p>
+              Saya terbuka untuk peluang pekerjaan <strong>freelance</strong> maupun <strong>part-time</strong> (penulisan naskah, desain grafis, administrasi, maupun dukungan proyek web) di luar jam sekolah dan akhir pekan.
+            </p>
+          </div>
+          <div class="contact-links">
+            <a href="https://wa.me/6281808219601" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div>0818-0821-9601</div>
+              <span>WhatsApp ↗</span>
+            </a>
+            <a href="mailto:aldiagata1010@gmail.com" class="contact-item">
+              <div>aldiagata1010@gmail.com</div>
+              <span>Email ↗</span>
+            </a>
+            <a href="https://instagram.com/a.dgta_" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div>@a.dgta_</div>
+              <span>Instagram ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Muhamad Aldi Agata. Dibuat dengan HTML, CSS, dan JavaScript.
+    </div>
+  </footer>
+
+  <script>
+    // Inisialisasi filter kategori karya dengan penanganan error yang aman
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const selected = btn.getAttribute('data-filter');
+
+            projectCards.forEach((card) => {
+              const category = card.getAttribute('data-category');
+              if (selected === 'all' || category === selected) {
+                card.classList.remove('hidden');
+              } else {
+                card.classList.add('hidden');
+              }
+            });
+          });
+        });
+      } catch (err) {
+        console.error('Terjadi kesalahan saat memuat filter portofolio:', err);
+      }
+    });
+  </script>
+</body>
+</html>
+```
